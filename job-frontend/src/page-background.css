@@ -1,0 +1,193 @@
+:root {
+  --hn-canvas: #fff;
+  --hn-panel: #fff;
+  --hn-border: #dbe5f0;
+  --hn-ink: #142b45;
+  --hn-muted: #52677e;
+  --hn-accent: #155d82;
+}
+
+html {
+  background-color: var(--hn-canvas);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--hn-canvas);
+}
+
+body .hn-home,
+body .hn-auth-scene,
+body .hn-seeker-signup,
+body .hn-seeker-root,
+body .hn-search-wrap,
+.hn-home main > .hn-hero,
+body .hn-seeker-hero {
+  background: transparent;
+}
+
+.hn-home main > section:not(.hn-hero),
+body .hn-signup-story,
+#root > .container,
+#root > .hire-jobs,
+#root > div > .hire-jobs,
+#root > div > .nova-nav ~ .container {
+  background: var(--hn-panel);
+  border: 1px solid var(--hn-border);
+  border-radius: 1.25rem;
+}
+
+.hn-home main > section:not(.hn-hero) {
+  width: min(94%, 82rem);
+  margin: 1rem auto;
+  padding-inline: clamp(1.2rem, 4vw, 4rem);
+}
+
+body .hn-signup-story {
+  padding: clamp(1.25rem, 3.5vw, 2.75rem);
+}
+
+#root > .container,
+#root > .hire-jobs,
+#root > div > .hire-jobs,
+#root > div > .nova-nav ~ .container {
+  width: min(94%, 82rem);
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.hn-job-board {
+  width: min(calc(100% - clamp(2rem, 8vw, 8rem)), 73rem);
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2.5rem) 0 3rem;
+  color: var(--hn-ink);
+}
+
+.hn-board-intro {
+  margin-bottom: clamp(1.4rem, 3vw, 2.5rem);
+}
+
+.hn-board-intro h1 {
+  font-size: clamp(2.35rem, 5vw, 4.25rem);
+  font-weight: 780;
+  letter-spacing: -.06em;
+  line-height: 1.05;
+  margin-bottom: .75rem;
+}
+
+.hn-board-intro p {
+  color: var(--hn-muted);
+  margin-bottom: 0;
+}
+
+.hn-job-board .hn-mnc-band {
+  width: 100%;
+  margin: 0 0 1rem;
+  padding: .9rem 1rem;
+  background: #f4f8fd;
+  border: 1px solid var(--hn-border);
+  border-radius: 1rem;
+  color: var(--hn-ink);
+}
+
+.hn-job-board .hn-mnc-band header h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--hn-ink);
+}
+
+.hn-job-board .hn-mnc-band header button,
+.hn-job-board .hn-logo-rail > button,
+.hn-job-board .hn-employer-list button {
+  border-color: var(--hn-border);
+  color: var(--hn-ink);
+}
+
+.hn-job-board .hn-mnc-band .hn-employer-list button {
+  flex-basis: max(8rem, 12%);
+}
+
+.hn-job-board .hn-search-wrap {
+  padding: 0;
+}
+
+.hn-job-board .hn-search-bar {
+  max-width: none;
+  border-color: var(--hn-border);
+  box-shadow: 0 6px 18px rgba(24, 57, 91, .08);
+}
+
+.hn-job-board .hn-search-btn,
+.hn-job-board .hn-listings .hn-view-btn,
+.hn-job-board .hn-board-info button {
+  background: var(--hn-accent);
+  color: white;
+}
+
+.hn-job-board .hn-filter-bar {
+  padding: .8rem 0 1.3rem;
+  background: transparent;
+  border: 0;
+  gap: .5rem;
+}
+
+.hn-job-board .hn-filter-pill,
+.hn-job-board .hn-sort-pill,
+.hn-company-filter {
+  background: var(--hn-panel);
+  border: 1px solid var(--hn-border);
+  border-radius: .65rem;
+}
+
+.hn-company-filter {
+  padding: .45rem .75rem;
+  color: var(--hn-accent);
+}
+
+.hn-job-board .hn-listings {
+  width: 100%;
+  margin: 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--hn-border);
+}
+
+.hn-job-board .hn-listings-header .hn-count {
+  font-size: .93rem;
+  color: var(--hn-muted);
+}
+
+.hn-job-board .hn-compact-card {
+  border-color: var(--hn-border);
+  border-radius: 1rem;
+  box-shadow: 0 4px 14px rgba(24, 57, 91, .05);
+}
+
+.hn-job-board .hn-compact-card:hover,
+.hn-job-board .hn-compact-card:focus-within {
+  border-color: #8eb5cf;
+  box-shadow: 0 8px 22px rgba(24, 57, 91, .1);
+}
+
+.hn-job-board .hn-board-info,
+.hn-job-board .hn-board-tag {
+  background: #e6eff9;
+  border-color: var(--hn-border);
+  color: #21577a;
+}
+
+@media (max-width: 620px) {
+  .hn-job-board .hn-search-input-group {
+    min-height: 3rem;
+  }
+
+  .hn-job-board .hn-search-bar {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .hn-job-board .hn-search-btn {
+    width: auto;
+    min-height: 3rem;
+    padding: .65rem .85rem;
+  }
+}

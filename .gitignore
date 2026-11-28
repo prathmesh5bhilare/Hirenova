@@ -1,0 +1,7 @@
+node_modules
+.env
+.env.local
+job-frontend/build/
+
+.local-mongo/
+job-backend/resumes/
