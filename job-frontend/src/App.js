@@ -1,3 +1,4 @@
+import SiteFooter from "./SiteFooter";
 import { Routes, Route, useSearchParams } from "react-router-dom";
 
 import Jobs from "./JobSeeker/JobList";
@@ -23,7 +24,7 @@ function App() {
 
       <Route path="/Login" element={<Mdashboard />} />
 
-      <Route path="/jobs" element={<><header className="hn-public-nav"><Link className="hn-logo" to="/"><img className="hn-brand-image" src="/hirenova-brand.png" alt="HireNova" /></Link><Link to="/Login">Sign in</Link></header><main><Jobs publicView /></main></>} />
+      <Route path="/jobs" element={<><header className="hn-public-nav"><Link className="hn-logo" to="/"><img className="hn-brand-image" src="/hirenova-brand.png" alt="HireNova" /></Link><Link to="/Login">Sign in</Link></header><main><Jobs publicView /></main><SiteFooter /></>} />
 
       <Route path="/Reset" element={<ForgotPassword />} />
 

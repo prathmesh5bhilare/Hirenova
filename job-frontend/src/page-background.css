@@ -4,7 +4,7 @@
   --hn-border: #dbe5f0;
   --hn-ink: #142b45;
   --hn-muted: #52677e;
-  --hn-accent: #155d82;
+  --hn-accent: #116f6a;
 }
 
 html {
@@ -38,6 +38,7 @@ body .hn-signup-story,
 }
 
 .hn-home main > section:not(.hn-hero) {
+  box-sizing: border-box;
   width: min(94%, 82rem);
   margin: 1rem auto;
   padding-inline: clamp(1.2rem, 4vw, 4rem);
@@ -51,6 +52,7 @@ body .hn-signup-story {
 #root > .hire-jobs,
 #root > div > .hire-jobs,
 #root > div > .nova-nav ~ .container {
+  box-sizing: border-box;
   width: min(94%, 82rem);
   margin-inline: auto;
   padding: clamp(1rem, 3vw, 2rem);
@@ -84,7 +86,7 @@ body .hn-signup-story {
   width: 100%;
   margin: 0 0 1rem;
   padding: .9rem 1rem;
-  background: #f4f8fd;
+  background: rgba(255, 255, 255, .78);
   border: 1px solid var(--hn-border);
   border-radius: 1rem;
   color: var(--hn-ink);
@@ -159,7 +161,7 @@ body .hn-signup-story {
 .hn-job-board .hn-compact-card {
   border-color: var(--hn-border);
   border-radius: 1rem;
-  box-shadow: 0 4px 14px rgba(24, 57, 91, .05);
+  box-shadow: 0 6px 20px rgba(29, 65, 95, .07);
 }
 
 .hn-job-board .hn-compact-card:hover,
@@ -189,5 +191,145 @@ body .hn-signup-story {
     width: auto;
     min-height: 3rem;
     padding: .65rem .85rem;
+  }
+}
+
+/* Curves and soft colour sit at the edges of the white canvas. */
+body {
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 66% at 111% 112%, rgba(175, 155, 240, .27) 99%, transparent 100%),
+    radial-gradient(ellipse 68% 69% at 115% 105%, #dce2fa 99%, transparent 100%),
+    radial-gradient(ellipse 46% 65% at -9% 110%, rgba(173, 215, 242, .42) 98%, transparent 100%),
+    radial-gradient(ellipse 44% 50% at 100% 20%, #d9f0f5 0%, transparent 80%),
+    radial-gradient(ellipse 38% 50% at 0% 10%, #e0f2fc 0%, transparent 90%),
+    linear-gradient(180deg, #fff, #f6f9fe);
+}
+
+.hn-home > header,
+body .hn-public-nav,
+body .nova-nav {
+  background: rgba(255, 255, 255, .89);
+  border-bottom: 1px solid var(--hn-border);
+  backdrop-filter: blur(14px);
+}
+
+.hn-home > header > a:not(.hn-logo),
+.hn-public-nav > a:not(.hn-logo),
+.nova-links > a {
+  border-radius: 2rem;
+}
+
+.hn-home > header > a:not(.hn-logo),
+.hn-public-nav > a:not(.hn-logo) {
+  padding: .55rem .9rem;
+}
+
+.hn-home > header .hn-login,
+.hn-public-nav > a:not(.hn-logo) {
+  border: 1px solid #a7d4d2;
+  background-color: #fff;
+  color: var(--hn-accent);
+}
+
+.hn-home .hire-button {
+  background-color: var(--hn-accent);
+}
+
+@media (min-width: 721px) {
+  .nova-links {
+    padding: .25rem;
+    border: 1px solid #e2eaf3;
+    border-radius: 2rem;
+    background-color: #fff;
+  }
+}
+
+.hn-site-footer,
+.hn-home > .hn-site-footer {
+  display: block;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.2rem, 5vw, 4rem) 1.75rem;
+  color: #eaf4ff;
+  background: radial-gradient(ellipse at top right, #113852, transparent 48%), #0b172c;
+}
+
+.hn-footer-inner {
+  max-width: 73rem;
+  margin-inline: auto;
+}
+
+.hn-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) repeat(3, minmax(0, 1fr));
+  gap: clamp(1.35rem, 3.5vw, 3.5rem);
+}
+
+.hn-site-footer nav h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: normal;
+  margin-bottom: .8rem;
+}
+
+.hn-site-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: .55rem;
+}
+
+.hn-site-footer a {
+  color: #d0ddef;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.hn-site-footer a:hover,
+.hn-site-footer a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.hn-footer-brand p {
+  color: #d0ddef;
+  margin: .8rem 0;
+}
+
+.hn-site-footer .hn-footer-cta {
+  display: inline-flex;
+  gap: .65rem;
+  align-items: center;
+  border: 1px solid #5a9ca6;
+  padding: .55rem .85rem;
+  border-radius: .7rem;
+  color: #effeff;
+}
+
+.hn-footer-copyright {
+  border-top: 1px solid #8097b43d;
+  margin: 2rem 0 0;
+  padding-top: 1.25rem;
+  font-size: .88rem;
+  color: #adbed3;
+}
+
+@media (max-width: 720px) {
+  .hn-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 400px) {
+  .hn-footer-brand {
+    grid-column: 1 / -1;
   }
 }

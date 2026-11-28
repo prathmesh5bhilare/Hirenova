@@ -1,3 +1,4 @@
+import SiteFooter from "./SiteFooter";
 import WorkplaceStories from "./WorkplaceStories";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -71,5 +72,5 @@ export default function Landing() {
     </section>
     <section id="process"><h2>How HireNova works</h2><div className="hn-switch">{["seeker","recruiter"].map(value => <button key={value} aria-pressed={role===value} onClick={()=>setRole(value)}>{value==="seeker"?"Finding a job":"Hiring a team"}</button>)}</div>
       <ol className="hn-steps">{journeys[role].map(([title,description])=><li key={title}><h3>{title}</h3><p>{description}</p></li>)}</ol>
-    </section></main><footer><strong><img className="hn-brand-image" src="/hirenova-brand.png" alt="HireNova" /></strong><a href="#workspaces">Explore workspaces ↑</a></footer></div>;
+    </section></main><SiteFooter /></div>;
 }
