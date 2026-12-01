@@ -14,9 +14,7 @@ const Navbar1 = () => {
           // activeClassName={classes.active}
           className={classes.brand}
           to="/"
-        >
-          Job Hunt
-        </NavLink>
+        ><img src="/hirenova-wordmark.png" alt="HireNova" width="144" height="40" style={{display:"block",width:"clamp(104px, 12vw, 144px)",height:"auto",objectFit:"contain",background:"white",borderRadius:4}} /></NavLink>
         <Navbar.Toggle aria-controls="navbar-dark-example" />
         <Navbar.Collapse id="navbar-dark-example">
           <Nav className={`me-auto ${classes.pageLinks}`}>

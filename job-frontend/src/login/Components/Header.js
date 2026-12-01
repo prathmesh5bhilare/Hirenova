@@ -9,13 +9,7 @@ function Header() {
         <Container>
           <Navbar.Brand className=" text-primary font-italic " href="/login">
             {/* <i className="bi bi-search"></i> */}
-            <span className="d-flex">
-              <i
-                className="bi bi-search"
-                style={{ fontSize: "1.75rem", margin: "0px 6px" }}
-              ></i>
-              <h1>JOBHUNT </h1>
-            </span>
+            <img src="/hirenova-wordmark.png" alt="HireNova" width="144" height="40" style={{display:"block",width:"clamp(104px, 12vw, 144px)",height:"auto",objectFit:"contain",background:"white",borderRadius:4}} />
           </Navbar.Brand>
           <Navbar.Toggle
           // aria-controls="responsive-navbar-nav"

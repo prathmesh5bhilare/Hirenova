@@ -12,8 +12,9 @@ import SpinnerComponent from "../../components/UI/SpinnerComponent";
 
 const ReactModal = React.lazy(() => import("../../components/UI/ReactModal"));
 
-let userId;
+
 const ManageUsersPage = () => {
+  const [userId,setUserId] = useState(null);
   const [showAddUserModal, setAddUserModal] = useState(false);
   const [action, setAction] = useState(false);
 
@@ -36,7 +37,7 @@ const ManageUsersPage = () => {
   }, []);
 
   const deleteModalHandler = (uId) => {
-    userId = uId;
+    setUserId(uId);
     setDeleteModal(true);
   };
 
@@ -63,7 +64,7 @@ const ManageUsersPage = () => {
       .catch((err) => {
         // console.log(err);
         setSpinner(false);
-        toast.error("Oops something went wrong");
+        toast.error(err.response?.data?.data?.[0]?.msg || err.response?.data?.message || "Request failed. Please try again.");
       });
   };
 
@@ -88,7 +89,7 @@ const ManageUsersPage = () => {
       .catch((err) => {
         // console.log(err);
         setSpinner(false);
-        toast.error("Oops something went wrong");
+        toast.error(err.response?.data?.data?.[0]?.msg || err.response?.data?.message || "Request failed. Please try again.");
       });
   };
   const editUserItemHandler = (values) => {
@@ -96,7 +97,7 @@ const ManageUsersPage = () => {
     const updatedValues = {
       name: values.name,
       email: values.email,
-      password: values.password,
+
       mobile: values.mobile,
       age: values.age,
       gender: values.gender,
@@ -125,7 +126,7 @@ const ManageUsersPage = () => {
       .catch((err) => {
         // console.log(err);
         setSpinner(false);
-        toast.error("Oops something went wrong");
+        toast.error(err.response?.data?.data?.[0]?.msg || err.response?.data?.message || "Request failed. Please try again.");
       });
   };
 
@@ -208,3 +209,4 @@ const ManageUsersPage = () => {
 };
 
 export default ManageUsersPage;
+

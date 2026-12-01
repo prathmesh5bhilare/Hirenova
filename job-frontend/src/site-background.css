@@ -1,0 +1,5 @@
+:root { --hirenova-page-background: radial-gradient(ellipse 45% 480px at 92% 6%,#ddf8ec,transparent),radial-gradient(ellipse 36% 420px at 8% 610px,#ddf9ef,transparent),#fafbf9; }
+html body #root { min-height: 100vh; display: flow-root; background: var(--hirenova-page-background); }
+html body::before { content: none; }
+html body #root :is(.hn-home, .hn-auth-page, .hn-auth-scene, .hn-seeker-signup, .workspace-home, .hn-seeker-root, .hire-landing),
+html body #root .hn-home:has(.public-overview) { background: transparent; }

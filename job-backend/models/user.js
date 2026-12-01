@@ -42,6 +42,10 @@ const userSchema = new Schema(
       default: "User",
       required: true,
     },
+    verified: {
+      type: Boolean,
+      default: false,
+    },
     jobsPosted: [
       {
         type: Schema.Types.ObjectId,

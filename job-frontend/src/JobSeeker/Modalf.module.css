@@ -1,6 +1,6 @@
 .abc {
   margin-left: -150px;
-  border-color: #bfc3cf;
+  border-color: #c8ddd2;
 }
 
 .form-label {
@@ -13,9 +13,9 @@
 }
 
 .modal-header {
-  background-color: #006d78;
-  background-image: #006d78;
-  border-color: #006d78;
+  background-color: #184638;
+  background-image: #184638;
+  border-color: #184638;
   border: none;
 }
 
@@ -40,7 +40,7 @@
   margin-left: 145px;
   overflow: hidden;
   margin-top: 10px;
-  border-color: #073354;
+  border-color: #184638;
   font-size: 14px;
 }
 .style {
@@ -54,7 +54,7 @@
   height: 40px;
   margin-top: 10px;
   overflow: hidden;
-  border-color: #073354;
+  border-color: #184638;
   font-size: 14px;
   margin-left: auto;
   outline: none;
@@ -70,7 +70,7 @@
   font-size: 13px;
 }
 .cardbody {
-  border-color: #656f8a;
+  border-color: #108360;
 }
 
 .register {

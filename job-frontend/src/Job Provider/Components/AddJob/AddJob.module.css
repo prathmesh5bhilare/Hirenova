@@ -8,9 +8,9 @@
   height: 45px;
   /* border-radius: 50px; */
   overflow: hidden;
-  background-color: #006d78;
-  background-image: linear-gradient(to bottom, #006d78, #006d78);
-  border-color: #006d78 #006d78 #07536a;
+  background-color: #184638;
+  background-image: linear-gradient(to bottom, #184638, #184638);
+  border-color: #184638 #184638 #184638;
   color: rgba(255, 255, 255, 0.75);
   font-size: 20px;
 }

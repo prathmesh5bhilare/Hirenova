@@ -23,6 +23,9 @@ const ManageUsersPage = React.lazy(() =>
 const ManageJobsPage = React.lazy(() =>
   import("./pages/AdminPages/ManageJobsPage")
 );
+const AdminCompaniesPage = React.lazy(() =>
+  import("./pages/AdminPages/AdminCompaniesPage")
+);
 const ReportsPage = React.lazy(() => import("./pages/AdminPages/ReportsPage"));
 const ChangePassword = React.lazy(() =>
   import("./components/UI/ChangePassword")
@@ -39,7 +42,10 @@ function AdminScreen() {
 
           <Route path="/manage-users" element={<ManageUsersPage />} />
 
+          <Route path="/admin-companies" element={<AdminCompaniesPage />} />
+
           <Route path="/manage-jobs" element={<ManageJobsPage />} />
+          <Route path="/approvals" element={<ManageJobsPage />} />
 
           <Route path="/reports" element={<ReportsPage />} />
           <Route path="/change-password" element={<ChangePassword />} />

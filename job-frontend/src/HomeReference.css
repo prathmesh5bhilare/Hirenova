@@ -1,0 +1,27 @@
+#root .hn-home:has(.public-overview){--home-width:min(92%,1440px);padding-top:18px;font-family:Inter,"Segoe UI",sans-serif;color:#111827;background:radial-gradient(ellipse 45% 480px at 92% 6%,#ddf8ec,transparent),radial-gradient(ellipse 36% 420px at 8% 610px,#ddf9ef,transparent),#fafbf9}
+#root .hn-home>.home-reference-nav{width:var(--home-width);margin:0 auto;padding:10px 16px;min-height:60px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border:1px solid #e0e7e2;border-radius:10px;background:#ffffffed;box-shadow:0 1px 5px #183e2408}
+.home-reference-nav nav,.home-reference-nav .home-account{display:flex;align-items:center;gap:clamp(14px,2.2vw,32px)}
+.home-reference-nav .home-account{justify-self:end;gap:20px}
+#root .home-reference-nav a{color:#101820;font:500 14px/1.4 Inter,"Segoe UI",sans-serif;text-decoration:none}
+#root .home-reference-nav .hn-logo img{width:124px!important}
+#root .home-reference-nav .po-join,#root .public-overview form button{background:#078461;border-radius:7px;color:white;padding:8px 14px}
+#root .hn-home .public-overview{width:var(--home-width);margin:auto;padding:0;font-family:inherit}
+#root .public-overview .po-hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:7%;align-items:center;padding:48px 0 44px}
+#root .po-hero h1{font:750 clamp(36px,2.9vw,49px)/1.12 Inter,"Segoe UI",sans-serif;letter-spacing:-.041em;color:#111827;max-width:23ch;margin:19px 0 14px}
+.po-hero h1 em{font-style:normal;color:#108663}
+#root .po-hero p{font-size:14px;line-height:1.6;max-width:63ch;color:#44525a}
+#root .po-hero .po-pill{font-size:11px;padding:4px 9px;background:#e7f6ec;border:1px solid #c6e7d5}
+#root .po-hero form{margin:23px 0 0;border-radius:30px;align-items:center;box-shadow:0 5px 12px #1c442d12;padding:6px 8px 6px 14px;font-size:13px;background:white}
+#root .po-hero figure{height:clamp(250px,23vw,356px);margin:0 4%;border:7px solid white;border-radius:15px;isolation:isolate}
+#root .po-hero figure img{height:100%;width:100%;object-fit:cover}
+#root .po-hero figcaption,#root .po-photo-tag{font-size:11px;border-radius:9px;background:white;box-shadow:0 3px 10px #152e2218;padding:10px 13px}
+#root .po-photo-tag b,#root .po-hero figcaption strong{display:block;color:#0d8461;font-size:20px}
+#root .public-overview #market h2{font-size:25px;letter-spacing:-.035em;color:#101827}
+#root .public-overview .po-caption{font-size:14px;margin:4px 0 26px}
+#root .public-overview .po-metrics{gap:18px}
+#root .public-overview .po-metrics article{padding:17px;border:1px solid #dce5df;border-radius:12px;background:white;box-shadow:0 2px 5px #163b2e09}
+.po-metric-icon{display:inline-grid;place-items:center;background:#d9f8eb;color:#087b58;width:32px;height:32px;border-radius:8px;margin-bottom:10px}
+#root .public-overview .po-metrics strong{font-size:26px;color:#0c8460}
+#root .po-metrics b{font-size:14px;color:#17211d}#root .po-metrics small{border:none;padding:0;margin-top:3px;font-size:12px}
+@media(max-width:820px){#root .hn-home>.home-reference-nav{grid-template-columns:1fr auto;gap:10px}.home-reference-nav nav{grid-row:2;grid-column:1/-1;flex-wrap:wrap;justify-content:center;gap:9px 16px}#root .public-overview .po-hero{grid-template-columns:1fr;gap:20px;padding:32px 0}.po-hero figure{width:92%}#root .po-hero form{border-radius:15px}.home-account{grid-row:1;grid-column:2}}
+@media(max-width:420px){#root .public-overview .po-metrics{gap:8px}#root .public-overview .po-metrics article{padding:12px}.home-reference-nav .home-account{gap:8px}}

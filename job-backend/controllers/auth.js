@@ -28,7 +28,16 @@ exports.signup = (req, res, next) => {
       return newUser.save();
     })
     .then((user) => {
-      res.status(201).json({ message: "Registered Successfully!" });
+      const token = jwt.sign(
+        {
+          userId: user._id.toString(),
+          userName: user.name,
+          role: user.role,
+        },
+        process.env.JWT_SECRET,
+        { expiresIn: "1h" }
+      );
+      res.status(201).json({ message: "Registered Successfully!", token: token });
     })
     .catch((err) => {
       if (!err.statusCode) {
@@ -67,8 +76,8 @@ exports.login = (req, res, next) => {
         throw error;
       }
       const selected = req.body.accountRole;
-      if (selected && selected !== loadedUser.role) {
-        const error = new Error("Choose the workspace for this account.");
+      if (!selected || selected !== loadedUser.role) {
+        const error = new Error("These credentials do not match the selected role. Switch to the correct role tab to sign in.");
         error.statusCode = 403;
         throw error;
       }

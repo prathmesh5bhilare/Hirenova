@@ -1,110 +1,32 @@
-import React from "react";
-import { useSelector } from "react-redux";
+import { useState } from "react";
+import axios from "axios";
+import Config from "../../config/api";
+import styles from "./Changepassword.module.css";
 
-import { Form as BootStrapForm, Button } from "react-bootstrap";
-import { Formik, Form, useField } from "formik";
-import * as Yup from "yup";
-import classes from "./Changepassword.module.css";
-import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-toast.configure();
-
-const MyTextInput = ({ label, ...props }) => {
-  const [field, meta] = useField(props);
-  return (
-    <>
-      <BootStrapForm.Group className={`${classes.formBox} mb-2`}>
-        <BootStrapForm.Label htmlFor={props.id || props.name}>
-          {label}
-        </BootStrapForm.Label>
-        <BootStrapForm.Control
-          className={meta.touched && meta.error && "invalid"}
-          {...field}
-          {...props}
-        />
-        {meta.touched && meta.error ? (
-          <div className="error">{meta.error}</div>
-        ) : null}
-      </BootStrapForm.Group>
-      {/* <label htmlFor={props.id || props.name}>{label}</label>
-      <input className="text-input" {...field} {...props} />
-      {meta.touched && meta.error ? (
-        <div className="error">{meta.error}</div>
-      ) : null} */}
-    </>
-  );
-};
-
-const ChangePassword = () => {
-  const selectauthToken = (rootstate) => rootstate.authToken;
-  const authToken = useSelector(selectauthToken);
-  console.log(authToken);
-  return (
-    <>
-      <Formik
-        initialValues={{
-          oldPassword: "",
-          newPassword: "",
-          passwordConfirmation: "",
-        }}
-        validationSchema={Yup.object({
-          oldPassword: Yup.string()
-            // .oneOf([authToken.password], "Wrong Password")
-            .required("Old Password Required"),
-          newPassword: Yup.string()
-            // .notOneOf(
-            //   [authToken.password],
-            //   "New Password should not be same as old Password"
-            // )
-            .required("New Password Required"),
-          passwordConfirmation: Yup.string()
-            .oneOf([Yup.ref("newPassword")], "Password mismatch")
-            .required("Confirm New Password Required"),
-        })}
-        onSubmit={(values, { setSubmitting }) => {
-          setTimeout(() => {
-            alert(JSON.stringify(values, null, 2));
-            setSubmitting(false);
-          }, 400);
-          toast.success("Password Changed Successfully", {
-            position: "bottom-right",
-            autoClose: 4000,
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-            progress: undefined,
-          });
-        }}
-      >
-        <Form>
-          <div className={classes.formContainer}>
-            <h4 className="text-center text-primary">Change Password!</h4>
-
-            <MyTextInput
-              label="Old Password"
-              name="oldPassword"
-              type="password"
-              id="oldPassword"
-            />
-            <MyTextInput
-              label="New Password"
-              name="newPassword"
-              type="password"
-              id="newPassword"
-            />
-            <MyTextInput
-              label="Confirm New Password"
-              name="passwordConfirmation"
-              type="password"
-              id="confirmPassword"
-            />
-            <Button type="submit">Submit</Button>
-          </div>
-        </Form>
-      </Formik>
-    </>
-  );
-};
-
-export default ChangePassword;
+export default function ChangePassword() {
+  const [busy,setBusy] = useState(false);
+  const [notice,setNotice] = useState("");
+  const [error,setError] = useState("");
+  async function submit(event) {
+    event.preventDefault();
+    if (busy) return;
+    const form=event.currentTarget;
+    const {current,next,confirm}=Object.fromEntries(new FormData(form));
+    setNotice("");setError("");
+    if(next!==confirm){setError("The new passwords must match.");return;}
+    setBusy(true);
+    try {
+      await axios.post(Config.SERVER_URL+"auth/change-password",{current,next},{headers:{Authorization:"Bearer "+localStorage.getItem("token")}});
+      form.reset();setNotice("Your password has been updated.");
+    } catch(err){setError(err.response?.data?.message || "Couldn’t update your password. Please try again.");}
+    finally{setBusy(false);}
+  }
+  return <main className={styles.page}><section className={styles.panel}>
+    <span className={styles.icon} aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg></span>
+    <h1>Change password</h1><p>Enter your current password and choose a new one for your HireNova account.</p>
+    <form onSubmit={submit}><label>Current password<input name="current" type="password" autoComplete="current-password" required/></label>
+    <label>New password<input name="next" type="password" minLength={6} maxLength={12} autoComplete="new-password" required aria-describedby="pw-rule"/></label><small id="pw-rule">Use 6–12 characters.</small>
+    <label>Confirm new password<input name="confirm" type="password" autoComplete="new-password" required/></label>
+    {error && <div role="alert">{error}</div>}{notice && <div role="status">{notice}</div>}<button disabled={busy}>{busy?"Updating…":"Update password"}</button></form>
+  </section></main>;
+}

@@ -8,42 +8,89 @@ const User = require("../models/user");
 
 const { clearResume } = require("../util/helper");
 
-exports.getStats = (req, res, next) => {
-  let jobsCount = 0;
-  let applicantsCount = 0;
-  Job.find({ providerId: req.userId })
-    .countDocuments()
-    .then((jobs) => {
-      jobsCount = jobs;
-      return Applicant.find({ providerId: req.userId }).countDocuments();
-    })
-    .then((applicants) => {
-      applicantsCount = applicants;
-      return res.status(200).json({
-        message: "Successfully fetched the stats",
-        stats: { jobsCount, applicantsCount },
-      });
-    })
-    .catch((err) => {
-      if (!err.statusCode) {
-        err.statusCode = 500;
-      }
-      next(err);
+async function attachJobApplicantStats(jobs) {
+  if (!jobs.length) return [];
+  const jobIds = jobs.map((j) => j._id);
+  const rows = await Applicant.aggregate([
+    { $match: { jobId: { $in: jobIds } } },
+    { $project: { jobId: 1, status: { $ifNull: ["$status", "Applied"] } } },
+  ]);
+  const statsMap = new Map();
+  for (const r of rows) {
+    const key = String(r.jobId);
+    const cur = statsMap.get(key) || {
+      applicantCount: 0,
+      appliedCount: 0,
+      shortlistedCount: 0,
+      rejectedCount: 0,
+    };
+    cur.applicantCount += 1;
+    const s = r.status.toLowerCase();
+    if (s.includes("reject")) cur.rejectedCount += 1;
+    else if (s.includes("shortlist") || s.includes("interview")) cur.shortlistedCount += 1;
+    else cur.appliedCount += 1;
+    statsMap.set(key, cur);
+  }
+  return jobs.map((job) => ({
+    ...job,
+    ...(statsMap.get(String(job._id)) || {
+      applicantCount: 0,
+      appliedCount: 0,
+      shortlistedCount: 0,
+      rejectedCount: 0,
+    }),
+  }));
+}
+
+exports.getStats = async (req, res, next) => {
+  try {
+    const weekAgo = new Date(Date.now() - 7 * 86400000);
+    const [jobsCount, recentWeekJobsCount, applicants, recentApplicants] = await Promise.all([
+      Job.countDocuments({ providerId: req.userId }),
+      Job.countDocuments({ providerId: req.userId, createdAt: { $gte: weekAgo } }),
+      Applicant.find({ providerId: req.userId }).select("status").lean(),
+      Applicant.find({ providerId: req.userId })
+        .sort({ _id: -1 })
+        .limit(6)
+        .populate("userId", "name email qualification experience")
+        .populate("jobId", "title company")
+        .lean(),
+    ]);
+    const applicantsCount = applicants.length;
+    const shortlistedCount = applicants.filter((a) =>
+      (a.status || "").toLowerCase().includes("shortlist")
+    ).length;
+    const appliedPendingCount = applicants.filter((a) =>
+      (a.status || "").toLowerCase().startsWith("applied")
+    ).length;
+    return res.status(200).json({
+      message: "Successfully fetched the stats",
+      stats: {
+        jobsCount,
+        recentWeekJobsCount,
+        applicantsCount,
+        shortlistedCount,
+        appliedPendingCount,
+      },
+      recentApplicants,
     });
+  } catch (err) {
+    if (!err.statusCode) err.statusCode = 500;
+    next(err);
+  }
 };
 
 exports.getRecents = (req, res, next) => {
   Job.find({ providerId: req.userId })
     .sort({ createdAt: -1 })
-    .limit(3)
+    .limit(5)
     .lean()
+    .then(attachJobApplicantStats)
     .then((jobs) => {
-      return res
-        .status(200)
-        .json({
-          message: "Successfully fetched the recent jobs",
-          recentJobs: jobs,
-        });
+      return res.status(200).json({
+        message: "Successfully fetched the recent jobs",
+        recentJobs: jobs,
+      });
     })
     .catch((err) => {
       if (!err.statusCode) {
@@ -55,7 +102,9 @@ exports.getRecents = (req, res, next) => {
 
 exports.getJobs = (req, res, next) => {
   Job.find({ providerId: req.userId })
+    .sort({ createdAt: -1 })
     .lean()
+    .then(attachJobApplicantStats)
     .then((jobs) => {
       res.status(200).json({
         message: "Fetched the list of jobs",
@@ -146,7 +195,7 @@ exports.editJob = (req, res, next) => {
     .then((data) => {
       if (!data) {
         res.status(404).json({
-          message: `Cannot update job with id=${id}. Maybe job was not found!`,
+          message: `Cannot update job with id=${jobId}. Maybe job was not found!`,
         });
       } else res.status(200).json({ message: "Job was updated successfully." });
     })

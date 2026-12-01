@@ -44,8 +44,11 @@ router.post(
   [
     body("email").isEmail().normalizeEmail(),
     body("password").trim().isLength({ min: 6, max: 12 }),
+    body("accountRole").trim().isIn(["User", "Job Provider", "Admin"]).withMessage("Select a valid account role."),
   ],
   authController.login
 );
+
+router.post("/change-password", require("../middleware/is-authenticated"), require("../controllers/changePassword"));
 
 module.exports = router;

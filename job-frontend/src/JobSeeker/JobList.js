@@ -31,12 +31,12 @@ export default function Jobs({ publicView = false }) {
   const [error, setError] = useState("");
 
   /* filters */
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(() => new URLSearchParams(window.location.search).get("role") || "");
   const [company, setCompany] = useState(
     () => new URLSearchParams(window.location.search).get("company") || ""
   );
-  const [locationFilter, setLocationFilter] = useState("");
-  const [category, setCategory] = useState("");
+  const [locationFilter, setLocationFilter] = useState(() => new URLSearchParams(window.location.search).get("location") || "");
+  const [category, setCategory] = useState(() => new URLSearchParams(window.location.search).get("category") || "");
   const [minimum, setMinimum] = useState("");
   const [workMode, setWorkMode] = useState("");
   const [sort, setSort] = useState("newest");
@@ -349,3 +349,4 @@ export default function Jobs({ publicView = false }) {
     </div>
   );
 }
+

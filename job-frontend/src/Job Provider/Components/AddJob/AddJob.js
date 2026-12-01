@@ -26,6 +26,10 @@ export default function AddJob(props) {
     };
   }
 
+  for (const name of ["industry","employeeRange","experienceRange","employmentType","workMode","salaryMinLpa","salaryMaxLpa"]) {
+    initialValues[name] = props.jobInfo?.[name] ?? "";
+  }
+  initialValues.skills = (props.jobInfo?.skills || []).join(", ");
   const formSubmitHandler = (values, setSubmitting) => {
     props.onAdd(values);
   };
@@ -33,9 +37,9 @@ export default function AddJob(props) {
   // VALIDATION
   const validate = Yup.object({
     packageLpa: Yup.number().min(0, "Enter a positive package").nullable(),
-    title: Yup.string().max(30).required("Required"),
+    title: Yup.string().max(80, "Must be 80 characters or less").required("Required"),
     description: Yup.string()
-      .max(100, "Must be 100 characters or less")
+      .max(2000, "Must be 2000 characters or less")
       .required("Required"),
     startDate: Yup.date().required("Required"),
     endDate: Yup.date().required("Required"),
@@ -55,6 +59,7 @@ export default function AddJob(props) {
           // props.onAdd();
           // history.push("/dashboard");
           // }, 400);
+          editedValues.skills = values.skills.split(",").map(skill => skill.trim()).filter(Boolean);
           formSubmitHandler(editedValues, setSubmitting);
         }}
       >
@@ -65,6 +70,14 @@ export default function AddJob(props) {
               <TextField label="Company" name="company" type="text" />
               <TextField label="Location" name="location" type="text" />
               <TextField label="Annual package (₹ lakh)" name="packageLpa" type="number" min="0" step="0.1" />
+              <TextField label="Skills (comma separated)" name="skills" type="text" />
+              <TextField label="Industry" name="industry" type="text" />
+              <TextField label="Company size (employees)" name="employeeRange" type="text" />
+              <TextField label="Experience range (e.g. 3–6 years)" name="experienceRange" type="text" />
+              <TextField label="Employment type" name="employmentType" type="text" />
+              <TextField label="Work mode" name="workMode" type="text" />
+              <TextField label="Minimum salary (LPA)" name="salaryMinLpa" type="number" min="0" step="0.1" />
+              <TextField label="Maximum salary (LPA)" name="salaryMaxLpa" type="number" min="0" step="0.1" />
               <TextField label="Title" name="title" type="text" />
               <TextField
                 label="Description "
@@ -116,3 +129,4 @@ export default function AddJob(props) {
     </>
   );
 }
+

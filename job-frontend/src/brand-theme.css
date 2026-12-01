@@ -1,0 +1,74 @@
+:root {
+  --hire-green: #059669;
+  --hire-action: #08734f;
+  --hire-dark: #102a27;
+  --hire-mint: #d1fae5;
+  --hn-canvas: #f7fbf8;
+  --hn-border: #d6e5dc;
+  --hn-ink: #102a27;
+  --hn-muted: #50675e;
+  --hn-accent: var(--hire-action);
+}
+body, body #root {
+  color: var(--hire-dark);
+  background: #f8fbf9;
+}
+body:has(.hn-home), body .hn-home, body .hn-home:has(.public-overview) {
+  background: radial-gradient(ellipse at 88% 8%, #d6f5e5, transparent 43rem), linear-gradient(125deg, #fff, #f4faf6);
+  color: var(--hire-dark);
+}
+.hn-home .po-hero h1, .hn-home h2, .hn-home h3 { color: var(--hire-dark); }
+.hn-home .po-hero h1 { max-width: 19ch; letter-spacing: -.05em; }
+.hn-home .po-hero figure { border-color: white; box-shadow: 0 16px 40px #14482e20; }
+.hn-home .po-pill, .hn-home .hn-switch, .hn-home #process, .hn-detail .modal-header,
+.nova-links a.active, .hn-job-board .hn-board-tag, .nova-tags span {
+  color: #145a40; background: #e3f6eb; border-color: #b9dec9;
+}
+.hn-home .po-metrics article { border-top: 3px solid #6abd97; }
+.hn-home .po-metrics article strong { color: var(--hire-action); }
+.hn-home .public-overview form button, .hn-home header a.po-join, .hire-button,
+.nova-account summary, .hn-switch button[aria-pressed=true],
+.btn.btn-primary, .btn.btn-success, .hn-job-board .hn-search-btn {
+  color: white; background: var(--hire-action); border-color: var(--hire-action);
+}
+.hn-home .public-overview form button:hover, .hn-home header a.po-join:hover,
+.hire-button:hover, .btn.btn-primary:hover, .btn.btn-success:hover { background: #07563c; color: white; }
+.hn-home > header, .nova-nav { border-bottom: 1px solid var(--hn-border); box-shadow: 0 3px 18px #123d2809; }
+.hn-home .hn-employers h2, .hn-home .hn-employers h3 { color: inherit; }
+body .hn-home footer, body .hn-home .hn-site-footer { background: #102a27; color: #e4f3ea; }
+.hn-home footer a, .hn-home footer p, .hn-home footer small {color: #d1e8db;}
+body .workspace-home, body .hn-auth-scene, body .hn-seeker-signup {
+  background: radial-gradient(ellipse at top right, #e2f6e9, transparent 65%), #f8fbf9;
+}
+.workspace-home .workspace-intro h1, .hn-auth-intro h1, .nova-brand-tagline {color: #102a27;}
+body :is(a, button, input, select, textarea):focus-visible {outline: 3px solid #12885f; outline-offset: 3px;}
+@media(max-width: 760px) {
+  .hn-home:has(.public-overview)>header {gap: .55rem 1rem;}
+  .hn-home .po-hero h1 {font-size: clamp(2rem, 8vw, 3rem);}
+}
+/* Shared surfaces and form states across the role workspaces. */
+:root {--hire-action:#108360;--hire-dark:#101f1b;--hire-mint:#e4f6ee;--hn-canvas:#f2f9f6;--hn-border:#d8e6df;--hn-muted:#49635a;}
+html body #root {min-height:100vh;background:linear-gradient(110deg,#f8fbfa,#edf7f3 68%,#f5faf8);}
+body:has(#root)::before {background:transparent;}
+#root :is(.hn-auth-scene,.hn-seeker-signup,.workspace-home,.hn-seeker-root,.hn-home) {background:linear-gradient(115deg,#f8fbfa,#edf7f3 68%,#f5faf8);color:var(--hire-dark);}
+#root :is(.hn-auth-card,.hn-listing-card,.hire-job-card,.workspace-home aside,.po-metrics article,.hn-signup-form) {background-color:white;border-color:var(--hn-border);box-shadow:0 8px 30px #153c2910;}
+#root :is(input[type=email],input[type=password],input[type=number],input[type=text],input[type=tel],textarea):not([type=hidden]) {color:#101f1b;border-color:#ceded6;}
+#root :is(.hn-auth-scene,.hn-seeker-signup,.hn-signup-form) input:not([type=checkbox]):not([type=radio]):not([type=submit]) {background-color:#e9f1fc;}
+#root :is(.hn-switch,.nova-links) [aria-current=page],#root .hn-switch button[aria-pressed=true] {background:white;color:#086747;box-shadow:0 2px 8px #183f2815;}
+#root .workspace-stats>* {background:#e6f5ee!important;border-color:#c8dfd3!important;color:#153c2d!important;}
+#root .workspace-stats i {background:var(--hire-action);}
+#root :is(.hn-public-nav,.nova-nav) {background:white;color:var(--hire-dark);}
+#root .hn-public-nav a {color:#096749;}
+/* Keep the employer directory action readable in every pointer state. */
+.hn-home .hn-companies > a.hire-button,
+.hn-home .hn-companies > a.hire-button:is(:hover, :focus-visible, :active, :visited) {
+  display: inline-flex;
+  background: #fff;
+  color: #174538;
+  border: 1px solid #aec9bd;
+}
+.hn-home .hn-companies > a.hire-button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+

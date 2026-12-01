@@ -1,131 +1,60 @@
-import React from "react";
-import { Form, Button, Container, Col } from "react-bootstrap";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import { useState, useEffect } from "react";
-import Header from "./Header";
-import Config from "../../config/api";
-import classes from "./Register.module.css";
+import { useAccountRole } from "./AccountRole";
+import "./AuthPages.css";
 
-// import "./src/App.css";
-toast.configure();
-
-const ForgotPassword = () => {
-  const [inputs, setInputs] = useState({});
-  const [errors, setErrors] = useState({});
+export default function ForgotPassword() {
+  const { slug } = useAccountRole(true);
 
   useEffect(() => {
-    document.title = Config.TITLE.FORGOT_PASSWORD;
+    document.title = "Account recovery | HireNova";
   }, []);
 
-  const handleChange = (e) => {
-    const name = e.target.name;
-    const value = e.target.value;
-    setInputs((values) => ({ ...values, [name]: value }));
-  };
-  // const [msg, setmsg] = useState("No problem!");
-
-  // function update(){
-  //   setmsg("Link has been sent to your email.")
-  // }
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (validate()) {
-      toast.success(
-        "Link has been sent to registered email!",
-        { position: toast.POSITION.TOP_CENTER },
-        { autoClose: 5000 }
-      );
-    }
-  };
-
-  const validate = () => {
-    let isValid = true;
-    let error = {};
-
-    if (!inputs["email"]) {
-      isValid = false;
-      error["email"] = "Please enter your email address.";
-    }
-
-    if (typeof inputs["email"] !== "undefined") {
-      var pattern = new RegExp(
-        /^(("[\w-\s]+")|([\w-]+(?:\.[\w-]+)*)|("[\w-\s]+")([\w-]+(?:\.[\w-]+)*))(@((?:[\w-]+\.)*\w[\w-]{0,66})\.([a-z]{2,6}(?:\.[a-z]{2})?)$)|(@\[?((25[0-5]\.|2[0-4][0-9]\.|1[0-9]{2}\.|[0-9]{1,2}\.))((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[0-9]{1,2})\.){2}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[0-9]{1,2})\]?$)/i
-      );
-      if (!pattern.test(inputs["email"])) {
-        isValid = false;
-        error["email"] = "Please enter valid email address.";
-      }
-    }
-    setErrors(error);
-
-    return isValid;
-  };
   return (
-    <React.Fragment>
-      <Header />
-      <Container>
-        <h1 className=" text-primary mt-5 p-3 text-center rounded">
-          Forgot your password
-        </h1>
-        <p className=" text-primary mt-5 p-3 text-center rounded">
-          No problem.Enter your Email here and we'll send you a link to reset
-          it.
-          {/* {msg} */}
-        </p>
-        <div
-          className="d-flex justify-content-center  align-items-center"
-          // style={{ height: "400px " }}
-        >
-          <Form
-            className={`${classes.formContainer} ${classes.formWidth} rounded p-4 p-sm-3`}
-          >
-            <Form.Group className="mb-3" controlId="formBasicEmail">
-              <Form.Label>
-                Enter Registered Email <span style={{ color: "red" }}> *</span>
-              </Form.Label>
-              <Form.Control
-                type="email"
-                placeholder="Enter email"
-                name="email"
-                value={inputs.email}
-                onChange={handleChange}
-              />
-              <p style={{ color: "red" }}> {errors.email} </p>
-            </Form.Group>
-            <Col className={classes.actions}>
-              <Button
-                onClick={handleSubmit}
-                // onClick={update}
-                variant="success"
-                // type="submit"
-                className="mt-4 "
-              >
-                Submit
-              </Button>
-              {/* <br/> */}
-              <Link to="/Login">
-                <Button
-                  variant="success"
-                  type="submit"
-                  className="mt-4 "
-                  style={{ marginLeft: "10px" }}
-                >
-                  Back to Login
-                </Button>
-              </Link>
-            </Col>
-          </Form>
+    <div className="hn-auth-page">
+      <header className="hn-auth-topbar">
+        <Link className="hn-auth-brand" to="/"><img src="/hirenova-wordmark.png" alt="HireNova" width="144" height="40" style={{display:"block",width:"clamp(104px, 12vw, 144px)",height:"auto",objectFit:"contain",background:"white",borderRadius:4}} />
+        </Link>
+        <div className="hn-auth-nav-actions">
+          <Link className="hn-auth-nav-link" to="/jobs">
+            Explore Jobs
+          </Link>
+          <Link className="hn-auth-nav-pill" to={"/Login?role=" + slug}>
+            Back to sign in
+          </Link>
         </div>
-        {/* <p className="shadow-sm text-primary mb-5 p-3 text-center rounded">
-        {" "}
-        No problem.Enter your Email here and we'll send you
-        a link to reset it.
-      </p> */}
-      </Container>
-    </React.Fragment>
-  );
-};
+      </header>
 
-export default ForgotPassword;
+      <main className="hn-auth-main">
+        <section className="hn-auth-showcase">
+          <span className="hn-auth-eyebrow">
+            <i className="bi bi-life-preserver" aria-hidden="true" /> Account Recovery
+          </span>
+          <h2>Need help getting back into HireNova?</h2>
+          <p>
+            For security, password resets for this installation are handled by your
+            HireNova workspace administrator.
+          </p>
+        </section>
+
+        <section className="hn-auth-card" aria-labelledby="password-help-title">
+          <div className="hn-auth-card-head">
+            <span className="hn-auth-role-tag">Support</span>
+            <h1 id="password-help-title">Forgot your password?</h1>
+            <p>
+              Self-service email reset is disabled on this environment. Contact your
+              administrator or return to the unified sign-in page.
+            </p>
+          </div>
+          <Link
+            className="hn-auth-submit"
+            style={{ display: "block", textAlign: "center", textDecoration: "none" }}
+            to={"/Login?role=" + slug}
+          >
+            Return to sign in
+          </Link>
+        </section>
+      </main>
+    </div>
+  );
+}

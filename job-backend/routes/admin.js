@@ -57,7 +57,7 @@ router.post(
       }),
     body("gender").trim().not().isEmpty(),
     body("qualification").trim().not().isEmpty(),
-    body("experience").trim().not().isEmpty(),
+    body("experience").trim().optional(),
     body("role").trim().not().isEmpty(),
   ],
   adminController.postUser
@@ -86,7 +86,7 @@ router.put(
       }),
     body("gender").trim().not().isEmpty(),
     body("qualification").trim().not().isEmpty(),
-    body("experience").trim().not().isEmpty(),
+    body("experience").trim().optional(),
     body("role").trim().not().isEmpty(),
   ],
   adminController.editUser
@@ -142,6 +142,18 @@ router.delete(
   "/jobs/:jobId",
   adminAccess,
   adminController.deleteJob
+);
+
+router.patch(
+  "/approve-job/:jobId",
+  adminAccess,
+  adminController.approveJob
+);
+
+router.patch(
+  "/approve-user/:userId",
+  adminAccess,
+  adminController.approveUser
 );
 
 module.exports = router;

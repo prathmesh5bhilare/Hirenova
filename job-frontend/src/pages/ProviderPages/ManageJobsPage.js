@@ -1,4 +1,5 @@
 import React, { useEffect, useState, Suspense } from "react";
+import { useSearchParams } from "react-router-dom";
 import axios from "axios";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -10,6 +11,7 @@ import AddJob from "../../Job Provider/Components/AddJob/AddJob";
 import Config from "../../config/api";
 
 export default function ManageJobsPage() {
+  const [params, setParams] = useSearchParams();
   const [jobId, setJobId] = useState(null);
   const [action, setAction] = useState(false);
   const [showSpinner, setSpinner] = useState(false);
@@ -27,8 +29,15 @@ export default function ManageJobsPage() {
   const token = localStorage.getItem("token");
 
   useEffect(() => {
-    document.title = Config.TITLE.MANAGE_JOBS;
+    document.title = "My Job Postings | HireNova";
   }, []);
+
+  useEffect(() => {
+    if (params.get("new") === "1") {
+      setAddJobModal(true);
+      setParams({}, { replace: true });
+    }
+  }, [params, setParams]);
   const deleteModalHandler = (jId) => {
     setJobId(jId);
     setDeleteModal(true);
@@ -89,6 +98,17 @@ export default function ManageJobsPage() {
       endDate: values.endDate,
       providerId: values.providerId,
       startDate: values.startDate,
+      company: values.company,
+      location: values.location,
+      packageLpa: values.packageLpa === "" ? undefined : values.packageLpa,
+      skills: values.skills,
+      industry: values.industry,
+      employeeRange: values.employeeRange,
+      experienceRange: values.experienceRange,
+      employmentType: values.employmentType,
+      workMode: values.workMode,
+      salaryMinLpa: values.salaryMinLpa === "" ? undefined : values.salaryMinLpa,
+      salaryMaxLpa: values.salaryMaxLpa === "" ? undefined : values.salaryMaxLpa,
     };
     setSpinner(true);
 

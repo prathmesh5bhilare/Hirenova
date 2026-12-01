@@ -4,6 +4,16 @@ const Schema = mongoose.Schema;
 
 const jobSchema = new Schema(
   {
+    skills: [String],
+    industry: String,
+    employeeRange: String,
+    experienceRange: String,
+    employmentType: String,
+    workMode: String,
+    salaryMinLpa: { type: Number, min: 0 },
+    salaryMaxLpa: { type: Number, min: 0 },
+    verified: { type: Boolean, default: false },
+    flagged: { type: Boolean, default: false },
     company: { type: String, trim: true },
     location: { type: String, trim: true },
     packageLpa: { type: Number, min: 0 },
@@ -37,3 +47,4 @@ const jobSchema = new Schema(
 );
 
 module.exports = mongoose.model("Job", jobSchema);
+

@@ -1,0 +1,21 @@
+#root .workspace-stats > .ws-stat-card {
+  background: #fff !important;
+  border: 1px solid #d8e5df !important;
+  border-radius: 16px;
+  padding: clamp(12px,1.4vw,20px);
+  box-shadow: 0 3px 12px #143d2909;
+  min-width: 0;
+  text-align: left;
+}
+#root .ws-stat-top {gap: 10px;flex-wrap: wrap;}
+#root .ws-stat-top > div {flex:1 1 96px;min-width:0;}
+#root .ws-stat-card .ws-stat-icon {
+  display:inline-grid;place-items:center;flex:0 0 40px;width:40px;height:40px;
+  color:#096948;background:#e3f5ec;box-shadow:none;border-radius:11px;
+}
+#root .ws-stat-value {font-size:clamp(20px,1.7vw,28px);font-variant-numeric:tabular-nums;}
+#root .ws-stat-label {font-size:14px;color:#354d42;line-height:1.4;}
+#root .ws-stat-footer {gap:8px;color:#53675e;border-color:#e5ede8;}
+#root .workspace-stats > .ws-stat-card.is-selected {border-color:#108360!important;box-shadow:0 0 0 1px #108360;}
+#root .workspace-stats > div.ws-stat-card:hover {transform:none;}
+@media(max-width:660px){#root .workspace-stats:has(.ws-stat-card){grid-template-columns:1fr;}#root .ws-stat-top > div{flex-basis:auto;}}

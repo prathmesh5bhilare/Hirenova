@@ -10,7 +10,7 @@ const Navbar1 = () => {
       <Container fluid>
         <Link style={{ textDecoration: "none" }} to="/">
           <Navbar.Brand className={classes.brand}>
-            Job Hunt
+            <img src="/hirenova-wordmark.png" alt="HireNova" width="144" height="40" style={{display:"block",width:"clamp(104px, 12vw, 144px)",height:"auto",objectFit:"contain",background:"white",borderRadius:4}} />
             {/* <BsSearch /> */}
             {/* <VscSearch/> */}
           </Navbar.Brand>

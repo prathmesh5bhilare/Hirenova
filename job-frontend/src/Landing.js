@@ -1,5 +1,4 @@
-import SiteFooter from "./SiteFooter";
-import WorkplaceStories from "./WorkplaceStories";
+import PublicOverview from "./PublicOverview";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -27,25 +26,15 @@ const journeys = {
 export default function Landing() {
   const [role,setRole] = useState("seeker");
   return <div className="hn-home">
-    <header><Link className="hn-logo" to="/"><img className="hn-brand-image" src="/hirenova-brand.png" alt="HireNova" /></Link><Link to="/jobs">Explore jobs</Link><a href="#recruiters">For recruiters</a><a href="#process">How it works</a><Link className="hn-login" to="/Login">Sign in</Link></header>
-    <main><section className="hn-hero">
-      <div><h1>Great teams start with the right people.</h1>
-        <p>A hiring workspace for finding your next role, meeting applicants and keeping every application in view.</p>
-        <div className="hn-actions"><Link className="hire-button" to="/jobs">Explore openings</Link><Link to="/Register?role=recruiter">Hire for my team →</Link></div>
-      </div>
-      <WorkplaceStories />
-    </section>
+    <header className="home-reference-nav"><Link className="hn-logo" to="/"><img src="/hirenova-wordmark.png" alt="HireNova" width="144" height="40" style={{display:"block",width:"clamp(104px, 12vw, 144px)",height:"auto",objectFit:"contain",background:"white",borderRadius:4}} /></Link><nav aria-label="Main navigation"><Link to="/jobs">Explore jobs</Link><a href="#recruiters">For recruiters</a><a href="#market">Platform data</a><a href="#process">How it works</a></nav><div className="home-account"><Link className="hn-login" to="/Login">Sign in</Link><Link className="po-join" to="/Register?role=seeker">Join free</Link></div></header>
+    <main><PublicOverview />
     <section className="hn-companies" id="companies">
       <h2>Explore global tech employers</h2>
       <p>Browse openings on official company careers sites.</p>
       <div className="hn-global-employers">{employers.map(([name, icon, url]) =>
         <a key={icon} href={url}><img src={"/employers/" + icon + ".ico"} alt="" width="32" height="32" /><strong>{name}</strong><span aria-hidden="true">↗</span></a>
       )}</div>
-      <h2>HireNova demo companies</h2><p>Browse openings from the fictional employers in the HireNova demo.</p>
-      <div>{["Aster Finch","Pine Orbit","Copper Vale","Mango Grid","Mint Harbour","Saffron Peak","Coral Grove","Cedar Pixel","Indigo Fern","Juniper Arc"].map(company =>
-        <Link key={company} to={"/jobs?company=" + encodeURIComponent(company)}>
-          <span aria-hidden="true">{company.split(" ").map(word => word[0]).join("")}</span>{company}
-        </Link>)}</div>
+      <Link className="hire-button" to="/jobs">Browse all openings</Link>
     </section>
     <section className="hn-benefits"><h2>Why hire with HireNova?</h2><div>
       <article><h3>Clear job details</h3><p>Publish the location, annual package and deadline so candidates can judge fit before applying.</p></article>
@@ -72,5 +61,5 @@ export default function Landing() {
     </section>
     <section id="process"><h2>How HireNova works</h2><div className="hn-switch">{["seeker","recruiter"].map(value => <button key={value} aria-pressed={role===value} onClick={()=>setRole(value)}>{value==="seeker"?"Finding a job":"Hiring a team"}</button>)}</div>
       <ol className="hn-steps">{journeys[role].map(([title,description])=><li key={title}><h3>{title}</h3><p>{description}</p></li>)}</ol>
-    </section></main><SiteFooter /></div>;
+    </section></main><footer><strong><img src="/hirenova-wordmark.png" alt="HireNova" width="144" height="40" style={{display:"block",width:"clamp(104px, 12vw, 144px)",height:"auto",objectFit:"contain",background:"white",borderRadius:4}} /></strong><a href="#workspaces">Explore workspaces ↑</a></footer></div>;
 }

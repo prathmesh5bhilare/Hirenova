@@ -53,7 +53,7 @@ const FormikForm = (props) => {
         email: Yup.string()
           .email("Invalid email address")
           .required("Email is a required field"),
-        password: Yup.string()
+        password: props.userInfo ? Yup.string().optional() : Yup.string().max(12,"Use at most 12 characters")
           .min(6, "Password must be minimum 6 characters")
           .required("Password is a required field"),
         mobile: Yup.string()
@@ -195,3 +195,4 @@ const FormikForm = (props) => {
 };
 
 export default FormikForm;
+

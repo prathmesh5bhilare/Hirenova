@@ -8,15 +8,84 @@ const { clearResume } = require("../util/helper");
 
 exports.getStats = async (req, res, next) => {
   try {
-    const [providerCount, seekerCount, jobCount, applicantCount] = await Promise.all([
+    const monthAgo = new Date(Date.now() - 30 * 86400000);
+    const [
+      providerCount,
+      seekerCount,
+      adminCount,
+      recentUsersCount,
+      jobCount,
+      verifiedJobsCount,
+      verifiedProvidersCount,
+      applicantCount,
+      shortlistedCount,
+      jobsForCompanies,
+      recentUsersSeries,
+      recentJobsSeries,
+    ] = await Promise.all([
       User.countDocuments({ role: "Job Provider" }),
       User.countDocuments({ role: "User" }),
+      User.countDocuments({ role: "Admin" }),
+      User.countDocuments({ createdAt: { $gte: monthAgo } }),
       Job.countDocuments(),
+      Job.countDocuments({ verified: true }),
+      User.countDocuments({ role: "Job Provider", verified: true }),
       Applicant.countDocuments(),
+      Applicant.countDocuments({ status: { $regex: "Shortlisted", $options: "i" } }),
+      Job.distinct("company"),
+      User.find().select("createdAt role").lean(),
+      Job.find().select("createdAt").lean(),
     ]);
+
+    const totalUsers = providerCount + seekerCount + adminCount;
+    const distinctCompanies = jobsForCompanies.filter(Boolean).length;
+    const verifiedCompaniesCount = Math.max(verifiedProvidersCount, distinctCompanies);
+    const pendingJobsCount = Math.max(0, jobCount - verifiedJobsCount);
+    const pendingProvidersCount = Math.max(0, providerCount - verifiedProvidersCount);
+    const pendingReviewsCount = pendingJobsCount + pendingProvidersCount;
+    const placementRate = applicantCount
+      ? Number(((shortlistedCount / applicantCount) * 100).toFixed(1))
+      : 0;
+
+    const months = [];
+    const now = new Date();
+    for (let i = 5; i >= 0; i -= 1) {
+      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      months.push({
+        key: `${d.getFullYear()}-${d.getMonth()}`,
+        label: d.toLocaleString("en-US", { month: "short" }),
+        signups: 0,
+        hires: 0,
+      });
+    }
+    const monthMap = new Map(months.map((m) => [m.key, m]));
+    for (const u of recentUsersSeries) {
+      const d = u.createdAt ? new Date(u.createdAt) : now;
+      const bucket = monthMap.get(`${d.getFullYear()}-${d.getMonth()}`);
+      if (bucket) bucket.signups += 1;
+    }
+    for (const j of recentJobsSeries) {
+      const d = j.createdAt ? new Date(j.createdAt) : now;
+      const bucket = monthMap.get(`${d.getFullYear()}-${d.getMonth()}`);
+      if (bucket) bucket.hires += 1;
+    }
+
     res.json({
       message: "Successfully fetched stats",
-      stats: { jobCount, providerCount, applicantCount, seekerCount },
+      stats: {
+        jobCount,
+        providerCount,
+        applicantCount,
+        seekerCount,
+        totalUsers,
+        recentUsersCount,
+        verifiedCompaniesCount,
+        verifiedJobsCount,
+        pendingReviewsCount,
+        shortlistedCount,
+        placementRate,
+        monthlyActivity: months,
+      },
     });
   } catch (error) {
     next(error);
@@ -26,8 +95,12 @@ exports.getStats = async (req, res, next) => {
 exports.getRecent = async (req, res, next) => {
   try {
     const [recentUsers, recentJobs] = await Promise.all([
-      User.find({ _id: { $ne: req.userId } }).select("-password").sort({ createdAt: -1 }).limit(3).lean(),
-      Job.find().sort({ createdAt: -1 }).limit(3).lean(),
+      User.find({ _id: { $ne: req.userId } })
+        .select("-password")
+        .sort({ createdAt: -1 })
+        .limit(8)
+        .lean(),
+      Job.find().sort({ createdAt: -1 }).limit(8).lean(),
     ]);
     res.json({ message: "Successfully fetched recent stats", recentUsers, recentJobs });
   } catch (error) {
@@ -37,6 +110,8 @@ exports.getRecent = async (req, res, next) => {
 
 exports.getUsers = (req, res, next) => {
   User.find({ _id: { $ne: req.userId } })
+    .select("-password")
+    .sort({ createdAt: -1 })
     .lean()
     .then((users) => {
       res.status(200).json({
@@ -70,7 +145,7 @@ exports.postUser = (req, res, next) => {
       const newUser = new User({ ...req.body, password: hashedPw });
       return newUser.save();
     })
-    .then((user) => {
+    .then(() => {
       res.status(201).json({ message: "User Added Successfully!" });
     })
     .catch((err) => {
@@ -85,6 +160,7 @@ exports.getUser = (req, res, next) => {
   const userId = req.params.userId;
 
   User.findById(userId)
+    .select("-password")
     .lean()
     .then((user) => {
       if (!user) {
@@ -106,7 +182,6 @@ exports.getUser = (req, res, next) => {
 
 exports.editUser = (req, res, next) => {
   const userId = req.params.userId;
-
   const errors = validationResult(req);
 
   if (!errors.isEmpty()) {
@@ -126,10 +201,11 @@ exports.editUser = (req, res, next) => {
     .then((data) => {
       if (!data) {
         res.status(404).json({
-          message: `Cannot update user with id=${id}. Maybe user was not found!`,
+          message: `Cannot update user with id=${userId}. Maybe user was not found!`,
         });
-      } else
+      } else {
         res.status(200).json({ message: "User was updated successfully." });
+      }
     })
     .catch((err) => {
       if (!err.statusCode) {
@@ -158,7 +234,7 @@ exports.deleteUser = (req, res, next) => {
       if (!user) {
         const error = new Error("Cannot delete user. User not found!");
         error.statusCode = 404;
-        throw err;
+        throw error;
       }
       role = user.role;
       if (role === "Job Provider") {
@@ -166,12 +242,12 @@ exports.deleteUser = (req, res, next) => {
       }
       return User.findByIdAndDelete(userId);
     })
-    .then((result) => {
+    .then(() => {
       if (role === "Job Provider") {
         return Job.deleteMany({ _id: { $in: jobs } });
       }
     })
-    .then((result) => {
+    .then(() => {
       if (role === "Job Provider") {
         return Applicant.find({ providerId: userId }).then((docs) => {
           docs.forEach((doc) => {
@@ -189,10 +265,10 @@ exports.deleteUser = (req, res, next) => {
         });
       }
     })
-    .then((result) => {
+    .then(() => {
       return Applicant.deleteMany({ _id: { $in: applicants } });
     })
-    .then((result) => {
+    .then(() => {
       resumes.forEach((resume) => clearResume(resume));
       res.json({
         message: "User record was deleted successfully!",
@@ -208,6 +284,7 @@ exports.deleteUser = (req, res, next) => {
 
 exports.getJobs = (req, res, next) => {
   Job.find()
+    .sort({ createdAt: -1 })
     .lean()
     .then((jobs) => {
       res.status(200).json({
@@ -246,7 +323,7 @@ exports.addJob = (req, res, next) => {
       user.jobsPosted.push(jobId);
       return user.save();
     })
-    .then((result) => {
+    .then(() => {
       res.status(201).json({ message: "Job Added Successfully" });
     })
     .catch((err) => {
@@ -295,9 +372,11 @@ exports.editJob = (req, res, next) => {
     .then((data) => {
       if (!data) {
         res.status(404).json({
-          message: `Cannot update job with id=${id}. Maybe job was not found!`,
+          message: `Cannot update job with id=${jobId}. Maybe job was not found!`,
         });
-      } else res.status(200).json({ message: "Job was updated successfully." });
+      } else {
+        res.status(200).json({ message: "Job was updated successfully." });
+      }
     })
     .catch((err) => {
       if (!err.statusCode) {
@@ -318,27 +397,27 @@ exports.deleteJob = (req, res, next) => {
       if (!job) {
         const error = new Error("Cannot delete job. Job not found!");
         error.statusCode = 404;
-        throw err;
+        throw error;
       }
       providerId = job.providerId;
       return Job.findByIdAndDelete(jobId);
     })
-    .then((result) => {
+    .then(() => {
       return User.findByIdAndUpdate(
         { _id: providerId },
         { $pull: { jobsPosted: jobId } }
       );
     })
-    .then((result) => {
+    .then(() => {
       return Applicant.find({ jobId: jobId }).then((docs) => {
         docs.forEach((doc) => resumes.push(doc.resume));
         docs.forEach((doc) => applicants.push(doc._id));
       });
     })
-    .then((result) => {
+    .then(() => {
       return Applicant.deleteMany({ _id: { $in: applicants } });
     })
-    .then((result) => {
+    .then(() => {
       resumes.forEach((resume) => clearResume(resume));
       res.json({
         message: "Job record was deleted successfully!",
@@ -350,4 +429,32 @@ exports.deleteJob = (req, res, next) => {
       }
       next(err);
     });
+};
+
+exports.approveJob = async (req, res, next) => {
+  try {
+    const job = await Job.findByIdAndUpdate(
+      req.params.jobId,
+      { verified: true, flagged: false },
+      { new: true }
+    );
+    if (!job) return res.status(404).json({ message: "Job not found." });
+    res.status(200).json({ message: "Job listing approved!", job });
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.approveUser = async (req, res, next) => {
+  try {
+    const user = await User.findByIdAndUpdate(
+      req.params.userId,
+      { verified: true },
+      { new: true }
+    ).select("-password");
+    if (!user) return res.status(404).json({ message: "User not found." });
+    res.status(200).json({ message: "Account approved & verified!", user });
+  } catch (error) {
+    next(error);
+  }
 };

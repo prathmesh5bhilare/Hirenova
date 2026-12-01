@@ -4,5 +4,3 @@ node_modules
 job-frontend/build/
 
 .local-mongo/
-job-backend/resumes/*
-!job-backend/resumes/.gitkeep

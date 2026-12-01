@@ -6,6 +6,14 @@ const Applicant = require("../models/applicant");
 const { clearResume } = require("../util/helper");
 const { dateFormatter } = require("../util/helper");
 
+async function addApplicantCounts(jobs) {
+  const totals = await Applicant.aggregate([
+    { $match: { jobId: { $in: jobs.map(job => job._id) } } },
+    { $group: { _id: "$jobId", count: { $sum: 1 } } }
+  ]);
+  const counts = new Map(totals.map(row => [String(row._id), row.count]));
+  return jobs.map(job => ({ ...job, applicantCount: counts.get(String(job._id)) || 0 }));
+}
 exports.getAvailableJobs = (req, res, next) => {
   let appliedJobs = [];
   Applicant.find({ userId: req.userId })
@@ -14,7 +22,7 @@ exports.getAvailableJobs = (req, res, next) => {
       applicants.forEach((applicant) => appliedJobs.push(applicant.jobId));
       return Job.find({ _id: { $not: { $in: appliedJobs } } }).lean();
     })
-    .then((jobs) => {
+    .then(addApplicantCounts).then((jobs) => {
       res.status(200).json({
         message: "Fetched the list of jobs",
         jobs: jobs,
@@ -40,7 +48,7 @@ exports.getAppliedJobs = (req, res, next) => {
       });
       return Job.find({ _id: { $in: appliedJobs } }).lean();
     })
-    .then((jobsApplied) => {
+    .then(addApplicantCounts).then((jobsApplied) => {
       jobsApplied.forEach((applied) => {
         applied.status = statusMap.get(applied._id.toString());
       });
@@ -101,9 +109,10 @@ exports.applyJob = (req, res, next) => {
 
 exports.getPublicJobs = async (req, res, next) => {
   try {
-    const jobs = await Job.find().select("title description company category location packageLpa startDate endDate createdAt").sort({ createdAt: -1 }).lean();
-    res.json({ jobs });
+    const jobs = await Job.find().select("title description company category location packageLpa startDate endDate createdAt skills industry employeeRange experienceRange employmentType workMode salaryMinLpa salaryMaxLpa").sort({ createdAt: -1 }).lean();
+    res.json({ jobs: await addApplicantCounts(jobs) });
   } catch (error) {
     next(error);
   }
 };
+

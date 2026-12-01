@@ -6,6 +6,7 @@ import React, { useState } from "react";
 import * as Yup from "yup";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
 import { Row, Col, Container, Button } from "react-bootstrap";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -23,6 +24,7 @@ const Register = (props) => {
   const [error, setError] = useState("");
   const role = useAccountRole();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   let initialValues = {
     name: "",
@@ -51,7 +53,12 @@ const Register = (props) => {
           draggable: true,
           progress: undefined,
         });
-        navigate("/login?role=" + role.slug, { replace: true });
+        if (res.data?.token) {
+          dispatch({ type: "SETAUTHTOKEN", data: res.data.token });
+          navigate("/dashboard", { replace: true });
+        } else {
+          navigate("/login?role=" + role.slug, { replace: true });
+        }
       })
       .catch((err) => {
 
@@ -70,7 +77,7 @@ const Register = (props) => {
   // const history = useHistory();
   return (
     <React.Fragment>
-      <div className="hire-jobs"><Link className="hire-brand" to="/"><img className="hn-brand-image" src="/hirenova-brand.png" alt="HireNova" /></Link></div>
+      <div className="hire-jobs"><Link className="hire-brand" to="/"><img src="/hirenova-wordmark.png" alt="HireNova" width="144" height="40" style={{display:"block",width:"clamp(104px, 12vw, 144px)",height:"auto",objectFit:"contain",background:"white",borderRadius:4}} /></Link></div>
       <Container>
         <h1 className="p-3 text-center rounded" >
           {role.recruiter ? "Create a recruiter account" : "Create a job seeker account"}

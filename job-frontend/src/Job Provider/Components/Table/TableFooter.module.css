@@ -5,7 +5,7 @@
   font-weight: 500;
   text-align: left;
   font-size: 16px;
-  color: #073354;
+  color: #184638;
   border-bottom-left-radius: 15px;
   border-bottom-right-radius: 15px;
   display: flex;
@@ -24,10 +24,10 @@
 
 .activeButton {
   color: white;
-  background: #006d78;
+  background: #184638;
 }
 
 .inactiveButton {
-  color: #073354;
+  color: #184638;
   background: #f9f9f9;
 }

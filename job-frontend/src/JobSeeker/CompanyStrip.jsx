@@ -54,7 +54,7 @@ export default function CompanyStrip({ companies, jobs, onView }) {
         <h2 id="hn-company-name"><selected.Icon color={selected.color} /> {selected.name}</h2>
         <p>{descriptions[selected.name]}</p>
         <h3>Roles on HireNova ({roles.length})</h3>
-        <ul>{roles.map(job => <li key={job._id}>{job.title}{job.demoEmployer && " (demo)"}</li>)}</ul>
+        <ul>{roles.map(job => <li key={job._id}>{job.title}{job.demoEmployer && " (sample opening)"}</li>)}</ul>
         <h3>Hired student feedback</h3><p>Illustrative example: “Building a small project helped me explain my decisions in the interview.”</p>
         <h3>Employee feedback</h3><p>Illustrative example: “Regular code reviews helped me learn the team's workflow.”</p>
         <small>These examples are fictional and do not represent reviews from this employer.</small>
