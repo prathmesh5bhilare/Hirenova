@@ -23,7 +23,7 @@ const Navbar1 = () => {
               Users
             </NavLink>
             <NavLink activeClassName={classes.active} to="/manageJobs">
-              Jobs
+              Jobs & others
             </NavLink>
             <NavLink activeClassName={classes.active} to="/Report">
               Reports
