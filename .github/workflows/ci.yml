@@ -1,0 +1,57 @@
+name: HireNova CI Pipeline
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lint JavaScript
+        run: |
+          npx --yes eslint@8 --no-eslintrc \
+            --env browser,node,es2022 \
+            --parser-options '{"sourceType":"module","ecmaFeatures":{"jsx":true}}' \
+            --rule 'no-dupe-keys:error' \
+            --rule 'no-unreachable:error' \
+            --ignore-pattern '**/build/**' \
+            --ignore-pattern '**/dist/**' \
+            --ext .js,.jsx .
+
+  test:
+    needs: lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test React HTML entry
+        run: |
+          file=$(git ls-files | grep -E '(^|/)public/index.html$' | head -1)
+          test -n "$file"
+          grep -q 'id="root"' "$file"
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install and Build
+        run: |
+          file=$(git ls-files | grep -E '(^|/)public/index.html$' | head -1)
+          cd "$(dirname "$(dirname "$file")")"
+          npm install --legacy-peer-deps
+          npm run build
