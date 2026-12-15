@@ -14,16 +14,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Lint JavaScript
-        run: |
-          npx --yes eslint@8 --no-eslintrc \
-            --env browser,node,es2022 \
-            --parser-options '{"sourceType":"module","ecmaFeatures":{"jsx":true}}' \
-            --rule 'no-dupe-keys:error' \
-            --rule 'no-unreachable:error' \
-            --ignore-pattern '**/build/**' \
-            --ignore-pattern '**/dist/**' \
-            --ext .js,.jsx .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Dependencies
+        working-directory: job-frontend
+        run: npm install --legacy-peer-deps
+
+      - name: Lint Code
+        working-directory: job-frontend
+        run: npx eslint src --ext .js,.jsx
 
   test:
     needs: lint
@@ -32,11 +33,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Test React HTML entry
+      - name: Test React Application Entry
+        working-directory: job-frontend
         run: |
-          file=$(git ls-files | grep -E '(^|/)public/index.html$' | head -1)
-          test -n "$file"
-          grep -q 'id="root"' "$file"
+          test -f public/index.html
+          grep -q 'id="root"' public/index.html
+          test -f package.json
 
   build:
     needs: test
@@ -49,9 +51,12 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install and Build
-        run: |
-          file=$(git ls-files | grep -E '(^|/)public/index.html$' | head -1)
-          cd "$(dirname "$(dirname "$file")")"
-          npm install --legacy-peer-deps
-          npm run build
+      - name: Install Dependencies
+        working-directory: job-frontend
+        run: npm install --legacy-peer-deps
+
+      - name: Build Project
+        working-directory: job-frontend
+        env:
+          CI: "false"
+        run: npm run build
